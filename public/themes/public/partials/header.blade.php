@@ -3,6 +3,12 @@
         <div class="container">
             <div id="navbar">
                 <ul class="nav navbar-links pull-right" id="js-buttons">
+                        <li>
+                            <a href="{{ trans_url('client') }}">
+                                <span class="hidden-xs">Client</span>
+                                <span class="hidden-sm hidden-md hidden-lg"><i class="fa fa-user"></i></span>
+                            </a>
+                        </li>
                     @if(Auth::check())
                         <li>
                             <a href="{{ trans_url('home') }}">

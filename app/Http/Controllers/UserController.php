@@ -2,23 +2,24 @@
 
 namespace App\Http\Controllers;
 
-class UserController extends WebCurdController
+use Litepie\User\Traits\Auth\UserManager;
+
+class UserController extends Controller
 {
-    public function __construct()
-    {
-        parent::__construct();
-        $this->middleware('auth.role:user|admin');
-        $this->setupTheme(config('theme.themes.user.theme'), config('theme.themes.user.layout'));
-    }
+    use UserManager;
 
     /**
-     * Display dashboard.
+     * The authentication guard that should be used.
      *
-     * @return response
+     * @var string
      */
-    public function home()
+    protected $guard = 'user';
+
+    public function __construct()
     {
-        return $this->theme->of('user::user.welcome')->render();
+        $this->middleware('web');
+        $this->middleware('auth');
+        $this->setupTheme(config('theme.themes.user.theme'), config('theme.themes.user.layout'));
     }
 
 }

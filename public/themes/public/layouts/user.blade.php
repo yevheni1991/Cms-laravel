@@ -21,7 +21,7 @@
             <div style="min-height:500px;">
                 <div class="row">
                     <div class="col-md-3 col-lg-3 menu">
-                        {!! Theme::partial('user') !!}
+                        {!! Theme::partial('aside') !!}
                     </div>
                     <div class="col-md-9 col-lg-9 body">
                         {!! Theme::content() !!}
