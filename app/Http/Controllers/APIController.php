@@ -17,8 +17,9 @@ class APIController extends BaseController
      */
     public function __construct(Request $request = null)
     {
-        $guard = $request->guard_url;
-        $this->middleware('guard:' . $guard . '.api');
+        $guard = request()->guard;
+        guard($guard . '.api');
+        $this->middleware('auth:' . $guard . '.api');
         $this->middleware('role:' . $guard);
     }
 
